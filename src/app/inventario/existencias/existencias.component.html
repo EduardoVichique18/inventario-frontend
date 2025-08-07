@@ -1,0 +1,22 @@
+<div class="container mt-4">
+    <h2 class="mb-3">Gestión de Existencias</h2>
+
+    <table class="table table-bordered table-hover text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Cantidad</th>
+                <th>Lote</th>
+                <th>Última fecha</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let existencia of existencias">
+                <td>{{ existencia.nombre }}</td>
+                <td>{{ existencia.cantidad }}</td>
+                <td>{{ existencia.lote }}</td>
+                <td>{{ existencia.ultimaFecha | date: 'mediumDate' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

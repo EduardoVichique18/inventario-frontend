@@ -1,0 +1,132 @@
+<!-- Botón para abrir el modal -->
+<button type="button" class="btn btn-primary mb-3" data-bs-toggle="modal" data-bs-target="#agregarProductoModal">
+    Agregar Producto
+</button>
+<!-- Modal: Agregar Producto -->
+<div class="modal fade" id="agregarProductoModal" tabindex="-1" aria-labelledby="agregarProductoModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form (ngSubmit)="agregarProducto()" #form="ngForm">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="agregarProductoModalLabel">Agregar Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="categoria" class="form-label">Categoría</label>
+                        <select id="categoria" class="form-select" [(ngModel)]="nuevoProducto.categoria"
+                            name="categoria" required>
+                            <option value="" disabled selected>Selecciona una categoría</option>
+                            <option *ngFor="let categoria of categorias" [value]="categoria._id">
+                                {{ categoria.nombre }}
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombre" class="form-label">Nombre</label>
+                        <input id="nombre" type="text" class="form-control" [(ngModel)]="nuevoProducto.nombre"
+                            name="nombre" required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-success" [disabled]="form.invalid"
+                        data-bs-dismiss="modal">Guardar</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+<!-- Modal: Editar Producto -->
+<div class="modal fade" id="editarProductoModal" tabindex="-1" aria-labelledby="editarProductoModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <form (ngSubmit)="editarProducto()" #editarForm="ngForm">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editarProductoModalLabel">Editar Producto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label for="categoriaEdit" class="form-label">Categoría</label>
+                        <select id="categoriaEdit" class="form-select" [(ngModel)]="productoEditando.categoria"
+                            name="categoriaEdit" required>
+                            <option value="" disabled selected>Selecciona una categoría</option>
+                            <option *ngFor="let categoria of categorias" [value]="categoria._id">
+                                {{ categoria.nombre }}
+                            </option>
+                        </select>
+
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="nombreEdit" class="form-label">Nombre</label>
+                        <input id="nombreEdit" type="text" class="form-control" [(ngModel)]="productoEditando.nombre"
+                            name="nombreEdit" required />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary" data-bs-dismiss="modal"
+                        [disabled]="editarForm.invalid">Guardar Cambios</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Tabla de productos -->
+<table class="table table-bordered table-hover">
+    <thead class="table-light">
+        <tr>
+            <th>Categoría</th>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let producto of productos" [ngClass]="{
+      'animate__animated animate__fadeIn bg-success bg-opacity-10': animaciones[producto._id!] === 'agregado',
+      'animate__animated animate__flash bg-warning bg-opacity-10': animaciones[producto._id!] === 'editado',
+      'animate__animated animate__fadeOut': animaciones[producto._id!] === 'eliminado'
+    }">
+            <td>{{ obtenerNombreCategoria(producto.categoria) }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>
+                <button class="btn btn-warning btn-sm me-1" (click)="abrirModalEditar(producto)" data-bs-toggle="modal"
+                    data-bs-target="#editarProductoModal">
+                    Editar
+                </button>
+                <button class="btn btn-danger btn-sm" (click)="eliminarProducto(producto._id)">
+                    Eliminar
+                </button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p *ngIf="productos.length === 0" class="text-muted">No hay productos que coincidan con los filtros.</p>
+
+
+<!-- Toast de éxito -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMsg">
+                ¡Operación exitosa!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>

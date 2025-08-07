@@ -1,0 +1,28 @@
+<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
+    <div class="card shadow-lg p-4" style="width: 100%; max-width: 400px;">
+        <h4 class="text-center mb-4">Iniciar Sesión</h4>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="mb-3">
+                <label for="email" class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" id="email" formControlName="email"
+                    [class.is-invalid]="submitted && f['email'].invalid" />
+                <div class="invalid-feedback" *ngIf="f['email'].errors?.['required']">Este campo es obligatorio.</div>
+                <div class="invalid-feedback" *ngIf="f['email'].errors?.['email']">Correo inválido.</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="password" class="form-label">Contraseña</label>
+                <input type="password" class="form-control" id="password" formControlName="password"
+                    [class.is-invalid]="submitted && f['password'].invalid" />
+                <div class="invalid-feedback" *ngIf="f['password'].errors?.['required']">Este campo es obligatorio.
+                </div>
+                <div class="invalid-feedback" *ngIf="f['password'].errors?.['minlength']">
+                    Mínimo 4 caracteres.
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">Ingresar</button>
+        </form>
+    </div>
+</div>

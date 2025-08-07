@@ -1,0 +1,62 @@
+<!-- Botón agregar -->
+<button class="btn btn-primary mb-3" (click)="abrirModalAgregar()">
+    Agregar Categoría
+</button>
+
+<!-- Tabla -->
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let categoria of categorias">
+            <td>{{ categoria.nombre }}</td>
+            <td>
+                <button class="btn btn-warning btn-sm me-1" (click)="abrirModalEditar(categoria)">Editar</button>
+                <button class="btn btn-danger btn-sm" (click)="eliminarCategoria(categoria._id!)">Eliminar</button>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<!-- Modal -->
+<div class="modal fade" id="modalCategoria" tabindex="-1" aria-labelledby="modalCategoriaLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <form (ngSubmit)="guardarCategoria()" #form="ngForm" class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    {{ categoriaSeleccionada._id ? 'Editar' : 'Agregar' }} Categoría
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="nombre" class="form-label">Nombre</label>
+                    <input type="text" id="nombre" class="form-control" [(ngModel)]="categoriaSeleccionada.nombre"
+                        name="nombre" required />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-success" [disabled]="form.invalid" data-bs-dismiss="modal">
+                    Guardar
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Toast de éxito -->
+<div class="position-fixed bottom-0 end-0 p-3" style="z-index: 11">
+    <div id="liveToast" class="toast align-items-center text-white bg-success border-0" role="alert">
+        <div class="d-flex">
+            <div class="toast-body" id="toastMsg">
+                ¡Operación exitosa!
+            </div>
+            <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+        </div>
+    </div>
+</div>

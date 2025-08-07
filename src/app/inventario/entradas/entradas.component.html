@@ -1,0 +1,74 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Entradas de productos</h2>
+        <button class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalEntrada">
+            Agregar entrada
+        </button>
+    </div>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Producto</th>
+                <th>Lote</th>
+                <th>Cantidad</th>
+                <th>Fecha</th>
+                <th>Observaciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let entrada of entradas">
+                <td>{{ obtenerNombreProducto(entrada.producto) }}</td>
+                <td>{{ entrada.lote }}</td>
+                <td>{{ entrada.cantidad }}</td>
+                <td>{{ entrada.fecha | date: 'short' }}</td>
+                <td>{{ entrada.observaciones || 'Sin observaciones' }}</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="modalEntrada" #modalEntradaRef tabindex="-1" aria-labelledby="modalEntradaLabel"
+    aria-hidden="true">
+    <div class="modal-dialog">
+        <form class="modal-content" (ngSubmit)="agregarEntrada()" #entradaForm="ngForm">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalEntradaLabel">Agregar Entrada</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label for="producto" class="form-label">Producto</label>
+                    <select class="form-select" required [(ngModel)]="nuevaEntrada.producto" name="producto"
+                        id="producto">
+                        <option *ngFor="let producto of productos" [value]="producto._id">{{ producto.nombre }}</option>
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label for="lote" class="form-label">Lote</label>
+                    <input type="text" class="form-control" id="lote" name="lote" required
+                        [(ngModel)]="nuevaEntrada.lote">
+                </div>
+
+                <div class="mb-3">
+                    <label for="cantidad" class="form-label">Cantidad</label>
+                    <input type="number" class="form-control" id="cantidad" name="cantidad" required
+                        [(ngModel)]="nuevaEntrada.cantidad">
+                </div>
+
+                <div class="mb-3">
+                    <label for="observaciones" class="form-label">Observaciones</label>
+                    <textarea class="form-control" id="observaciones" name="observaciones"
+                        [(ngModel)]="nuevaEntrada.observaciones" rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="submit" class="btn btn-primary" data-bs-dismiss="modal" [disabled]="!entradaForm.form.valid">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>

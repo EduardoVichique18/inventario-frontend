@@ -39,14 +39,11 @@
               }
             ],
             "styles": [
-              "src/styles.scss"
+              "node_modules/bootstrap/dist/css/bootstrap.min.css"
             ],
-            "scripts": [],
-            "server": "src/main.server.ts",
-            "outputMode": "server",
-            "ssr": {
-              "entry": "src/server.ts"
-            }
+            "scripts": [
+              "node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"
+            ]
           },
           "configurations": {
             "production": {
@@ -110,5 +107,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "e90fcbb8-0c52-4d8d-a351-73a5786d5979"
   }
 }

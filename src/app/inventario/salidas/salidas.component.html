@@ -1,0 +1,137 @@
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Salidas de productos</h2>
+<button class="btn btn-danger" (click)="resetearFormulario()" data-bs-toggle="modal" data-bs-target="#modalSalida">
+  Agregar salida
+</button>
+
+  </div>
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Producto</th>
+        <th>Lote</th>
+        <th>Cantidad</th>
+        <th>Fecha</th>
+        <th>Observaciones</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let salida of salidas" [ngClass]="{
+            'table-success': animaciones[salida._id!] === 'agregado',
+            'table-warning': animaciones[salida._id!] === 'editado',
+            'table-danger': animaciones[salida._id!] === 'eliminado'
+          }">
+        <td>{{ obtenerNombreProducto(salida.producto) }}</td>
+        <td>{{ salida.lote }}</td>
+        <td>{{ salida.cantidad }}</td>
+        <td>{{ salida.fecha | date: 'short' }}</td>
+        <td>{{ salida.observaciones || 'Sin observaciones' }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm" (click)="abrirModalEditar(salida)">
+            Editar
+          </button>
+          <button class="btn btn-danger btn-sm" (click)="salida._id ? eliminarSalida(salida._id) : null">
+            Eliminar
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- Modal de Agregar/Editar -->
+<div class="modal fade" id="modalSalida" tabindex="-1" aria-hidden="true" #modalElementRef>
+  <div class="modal-dialog">
+    <form class="modal-content" (ngSubmit)="salidaEditando._id ? editarSalida() : agregarSalida()" #salidaForm="ngForm">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ salidaEditando._id ? 'Editar Salida' : 'Agregar Salida' }}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="mb-3">
+          <label for="producto" class="form-label">Producto</label>
+          <select
+            class="form-select"
+            required
+            [(ngModel)]="salidaEditando.producto"
+            name="producto"
+            id="producto"
+          >
+            <option *ngFor="let producto of productos" [value]="producto._id">
+              {{ producto.nombre }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="lote" class="form-label">Lote</label>
+          <input
+            type="text"
+            class="form-control"
+            id="lote"
+            name="lote"
+            required
+            [(ngModel)]="salidaEditando.lote"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="cantidad" class="form-label">Cantidad</label>
+          <input
+            type="number"
+            class="form-control"
+            id="cantidad"
+            name="cantidad"
+            required
+            [(ngModel)]="salidaEditando.cantidad"
+          />
+        </div>
+
+        <div class="mb-3">
+          <label for="observaciones" class="form-label">Observaciones</label>
+          <textarea
+            class="form-control"
+            id="observaciones"
+            name="observaciones"
+            rows="3"
+            [(ngModel)]="salidaEditando.observaciones"
+          ></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+          Cancelar
+        </button>
+        <button type="submit" class="btn btn-danger" [disabled]="!salidaForm.form.valid">
+          {{ salidaEditando._id ? 'Actualizar' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Toast de notificación -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div
+    id="liveToast"
+    class="toast align-items-center text-bg-success border-0"
+    role="alert"
+    aria-live="assertive"
+    aria-atomic="true"
+  >
+    <div class="d-flex">
+      <div class="toast-body" id="toastMsg">Operación realizada con éxito</div>
+      <button
+        type="button"
+        class="btn-close btn-close-white me-2 m-auto"
+        data-bs-dismiss="toast"
+        aria-label="Close"
+      ></button>
+    </div>
+  </div>
+</div>

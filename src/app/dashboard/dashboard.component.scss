@@ -1,0 +1,58 @@
+/* Estilos generales */
+.user-info {
+    padding-bottom: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.user-details {
+    color: #adb5bd;
+}
+
+.nav-link {
+    padding: 0.5rem 0;
+    transition: all 0.3s;
+
+    &:hover,
+    &.active {
+        background-color: rgba(255, 255, 255, 0.1);
+        border-radius: 4px;
+    }
+}
+
+.checkbox {
+    font-family: monospace;
+    font-size: 0.9rem;
+}
+
+/* Estilos para el breadcrumb */
+.breadcrumb {
+    background-color: transparent;
+    padding: 0;
+    margin-bottom: 1rem;
+
+    .breadcrumb-item {
+        a {
+            color: #0d6efd;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+
+        &.active {
+            color: #6c757d;
+        }
+    }
+}
+
+/* Estilos para la barra de navegación superior */
+.navbar {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Asegurar que el contenido principal tenga espacio */
+.bg-white {
+    border-radius: 8px 0 0 0;
+    box-shadow: -2px 0 4px rgba(0, 0, 0, 0.05);
+}

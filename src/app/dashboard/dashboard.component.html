@@ -1,0 +1,80 @@
+<div class="d-flex flex-column vh-100 bg-light">
+    <!-- Navbar superior -->
+    <nav class="navbar navbar-dark bg-primary px-3 py-2">
+        <span class="navbar-brand mb-0 h1">Pan Bueno - Inventario
+            <img src="/src/app/assets/logo.png" alt="Logo" class="ms-2" style="width: 30px; height: 30px;">
+        </span>
+        <div class="d-flex align-items-center">
+            <span class="text-white me-3">Almacén Cedis Cordoba</span>
+            <button class="btn btn-outline-light btn-sm" (click)="logout()">
+                <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+            </button>
+        </div>
+    </nav>
+
+    <div class="d-flex flex-grow-1">
+        <!-- Sidebar - Menú de navegación -->
+        <div class="bg-dark text-white p-3" style="width: 250px;">
+            <div class="user-info mb-4">
+                <h2 class="h5">Inventario</h2>
+                <div class="user-details small mt-2">
+                    <div>Almacén Cedis Cordoba</div>
+                    <div class="text-white ">admin{{'@'}}gmail.com</div>
+                </div>
+            </div>
+
+            <h6 class="text-secondary mb-3">NAVEGACIÓN PRINCIPAL</h6>
+            <ul class="nav flex-column">
+                <li class="nav-item">
+                    <a routerLink="/dashboard" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Dashboard
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="categorias" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Categorías
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="productos" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Productos
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="existencias" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Existencias
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="entradas" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Entradas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="salidas" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Salidas
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a routerLink="configuracion" class="nav-link text-white d-flex align-items-center">
+                        <span class="checkbox me-2">[ ]</span> Configuración
+                    </a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Área de contenido principal -->
+        <div class="flex-grow-1 p-4 bg-white">
+            <div class="content-header mb-4">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Inicio</a></li>
+                        <li class="breadcrumb-item"><a href="#">Productos</a></li>
+                        <li class="breadcrumb-item active" aria-current="page">Categorías</li>
+                    </ol>
+                </nav>
+            </div>
+            <router-outlet></router-outlet>
+        </div>
+    </div>
+</div>
